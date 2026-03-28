@@ -1,0 +1,33 @@
+{
+  "id": 7,
+  "slug": "array-at",
+  "category": "polyfills",
+  "name": "arrayAt (Array.prototype.at)",
+  "difficulty": "easy",
+  "tags": ["polyfill", "arrays", "es2022"],
+  "desc": "Implement the behavior of Array.prototype.at(index): return the element at that index, counting from the end when index is negative (e.g. -1 is last). Do not use .at.",
+  "examples": [
+    { "input": "arr=[1,2,3], i=1", "output": "2", "note": "0-based" },
+    { "input": "arr=[1,2,3], i=-1", "output": "3", "note": "last element" }
+  ],
+  "constraints": ["arr is a dense array of values", "index is an integer"],
+  "steps": [
+    {
+      "title": "Normalize negative index",
+      "code": "i < 0 ? arr.length + i : i",
+      "note": "Convert -1 to last index."
+    },
+    {
+      "title": "Return arr[i] or undefined",
+      "code": "out of range → undefined",
+      "note": ""
+    }
+  ],
+  "exportName": "arrayAt",
+  "starterCode": "function arrayAt(arr, index) {\n  // Mimic arr.at(index) without using .at\n  return undefined;\n}\n",
+  "tests": [
+    { "id": "mid", "args": [[1, 2, 3], 1], "expected": 2 },
+    { "id": "last", "args": [[1, 2, 3], -1], "expected": 3 },
+    { "id": "first", "args": [[9, 8], -2], "expected": 9 }
+  ]
+}

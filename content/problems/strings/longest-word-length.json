@@ -1,0 +1,46 @@
+{
+  "id": 5,
+  "slug": "longest-word-length",
+  "category": "strings",
+  "name": "longestWordLength",
+  "difficulty": "easy",
+  "tags": ["strings", "iteration"],
+  "desc": "Given a sentence string, return the length of the longest word in it. Words are separated by spaces.",
+  "examples": [
+    {
+      "input": "\"Hello World\"",
+      "output": "5",
+      "note": "Both words are length 5"
+    },
+    {
+      "input": "\"The quick brown fox\"",
+      "output": "5",
+      "note": "\"quick\" and \"brown\""
+    }
+  ],
+  "constraints": ["1 ≤ sentence.length ≤ 5000", "At least one word"],
+  "steps": [
+    {
+      "title": "Split by space",
+      "code": "const words = sentence.split(\" \")",
+      "note": "Converts string to array of words."
+    },
+    {
+      "title": "Track max length",
+      "code": "max = Math.max(max, word.length)",
+      "note": "Update max as you iterate."
+    },
+    { "title": "Return max", "code": "return max", "note": "" }
+  ],
+  "exportName": "longestWordLength",
+  "starterCode": "function longestWordLength(sentence) {\n  const words = sentence.split(' ');\n  let max = 0;\n\n  for (const word of words) {\n    max = Math.max(max, word.length);\n  }\n\n  return max;\n}\n",
+  "tests": [
+    { "id": "sample-1", "args": ["Hello World"], "expected": 5 },
+    {
+      "id": "sample-2",
+      "args": ["The quick brown fox"],
+      "expected": 5
+    },
+    { "id": "extra", "args": ["JavaScript"], "expected": 10 }
+  ]
+}

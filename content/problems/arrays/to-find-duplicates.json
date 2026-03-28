@@ -1,0 +1,46 @@
+{
+  "id": 4,
+  "slug": "to-find-duplicates",
+  "category": "arrays",
+  "name": "toFindDuplicates",
+  "difficulty": "easy",
+  "tags": ["hash-set", "arrays"],
+  "desc": "Given an integer array nums, return true if any value appears at least twice, and false if every element is distinct.",
+  "examples": [
+    {
+      "input": "[1,2,3,1]",
+      "output": "true",
+      "note": "1 appears twice"
+    },
+    {
+      "input": "[1,2,3,4]",
+      "output": "false",
+      "note": "All distinct"
+    }
+  ],
+  "constraints": ["1 ≤ nums.length ≤ 10⁵", "-10⁹ ≤ nums[i] ≤ 10⁹"],
+  "steps": [
+    {
+      "title": "Create a Set",
+      "code": "const seen = new Set()",
+      "note": "Sets give O(1) membership checks."
+    },
+    {
+      "title": "Check before adding",
+      "code": "if (seen.has(nums[i])) return true",
+      "note": "Already seen = duplicate found."
+    },
+    {
+      "title": "Add and continue",
+      "code": "seen.add(nums[i])",
+      "note": "Record this number and keep scanning."
+    }
+  ],
+  "exportName": "toFindDuplicates",
+  "starterCode": "function toFindDuplicates(nums) {\n  const seen = new Set();\n\n  for (let i = 0; i < nums.length; i++) {\n    if (seen.has(nums[i])) return true;\n    seen.add(nums[i]);\n  }\n\n  return false;\n}\n",
+  "tests": [
+    { "id": "sample-1", "args": [[1, 2, 3, 1]], "expected": true },
+    { "id": "sample-2", "args": [[1, 2, 3, 4]], "expected": false },
+    { "id": "extra", "args": [[5, 5]], "expected": true }
+  ]
+}

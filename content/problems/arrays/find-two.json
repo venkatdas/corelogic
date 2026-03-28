@@ -1,0 +1,55 @@
+{
+  "id": 2,
+  "slug": "find-two",
+  "category": "arrays",
+  "name": "findTwo (Two Sum)",
+  "difficulty": "easy",
+  "tags": ["hash-map", "arrays"],
+  "desc": "Given an array of integers nums and a target, return indices of the two numbers that add up to the target. You may not use the same element twice. Exactly one solution always exists.",
+  "examples": [
+    {
+      "input": "nums=[2,7,11,15], target=9",
+      "output": "[0,1]",
+      "note": "2+7=9"
+    },
+    {
+      "input": "nums=[3,2,4], target=6",
+      "output": "[1,2]",
+      "note": "2+4=6"
+    }
+  ],
+  "constraints": ["2 ≤ nums.length ≤ 10⁴", "Exactly one valid answer exists"],
+  "steps": [
+    {
+      "title": "Create a Map for lookup",
+      "code": "const map = new Map()",
+      "note": "Stores num → index pairs."
+    },
+    {
+      "title": "Compute complement per element",
+      "code": "const complement = target - nums[i]",
+      "note": "What number do we need to pair with this one?"
+    },
+    {
+      "title": "Check if complement exists",
+      "code": "if (map.has(complement)) return [map.get(complement), i]",
+      "note": "If yes, we found our pair."
+    },
+    {
+      "title": "Store current in map",
+      "code": "map.set(nums[i], i)",
+      "note": "Otherwise record it and move on."
+    }
+  ],
+  "exportName": "findTwo",
+  "starterCode": "function findTwo(nums, target) {\n  const map = new Map();\n\n  for (let i = 0; i < nums.length; i++) {\n    const complement = target - nums[i];\n\n    if (map.has(complement)) {\n      return [map.get(complement), i];\n    }\n\n    map.set(nums[i], i);\n  }\n\n  return null;\n}\n",
+  "tests": [
+    {
+      "id": "sample-1",
+      "args": [[2, 7, 11, 15], 9],
+      "expected": [0, 1]
+    },
+    { "id": "sample-2", "args": [[3, 2, 4], 6], "expected": [1, 2] },
+    { "id": "extra", "args": [[1, 5, 8, 3], 11], "expected": [2, 3] }
+  ]
+}

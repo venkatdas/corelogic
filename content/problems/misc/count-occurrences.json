@@ -1,0 +1,49 @@
+{
+  "id": 6,
+  "slug": "count-occurrences",
+  "category": "misc",
+  "name": "countOccurrences",
+  "difficulty": "easy",
+  "tags": ["hash-map", "frequency", "objects"],
+  "desc": "Given an array, return an object where each key is a unique element and its value is how many times it appears in the array.",
+  "examples": [
+    {
+      "input": "[\"a\",\"b\",\"a\",\"c\",\"b\",\"a\"]",
+      "output": "{a:3,b:2,c:1}",
+      "note": "\"a\" appears 3 times"
+    },
+    {
+      "input": "[1,2,2,3]",
+      "output": "{1:1,2:2,3:1}",
+      "note": ""
+    }
+  ],
+  "constraints": ["Array can contain any primitives", "Length ≥ 1"],
+  "steps": [
+    {
+      "title": "Create empty frequency object",
+      "code": "const freq = {}",
+      "note": "Will store item → count mapping."
+    },
+    {
+      "title": "Increment or initialize count",
+      "code": "freq[item] = (freq[item] || 0) + 1",
+      "note": "If key doesn't exist yet, defaults to 0."
+    },
+    { "title": "Return freq map", "code": "return freq", "note": "" }
+  ],
+  "exportName": "countOccurrences",
+  "starterCode": "function countOccurrences(arr) {\n  const freq = {};\n\n  for (const item of arr) {\n    freq[item] = (freq[item] || 0) + 1;\n  }\n\n  return freq;\n}\n",
+  "tests": [
+    {
+      "id": "sample-1",
+      "args": [["a", "b", "a", "c", "b", "a"]],
+      "expected": { "a": 3, "b": 2, "c": 1 }
+    },
+    {
+      "id": "sample-2",
+      "args": [[1, 2, 2, 3]],
+      "expected": { "1": 1, "2": 2, "3": 1 }
+    }
+  ]
+}

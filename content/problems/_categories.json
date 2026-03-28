@@ -1,0 +1,20 @@
+{
+  "order": [
+    "arrays",
+    "strings",
+    "functions",
+    "web",
+    "promises",
+    "misc",
+    "polyfills"
+  ],
+  "labels": {
+    "arrays": "Arrays",
+    "strings": "Strings",
+    "functions": "Functions",
+    "web": "Web & DOM",
+    "promises": "Promises & async",
+    "misc": "Misc",
+    "polyfills": "Polyfills"
+  }
+}
